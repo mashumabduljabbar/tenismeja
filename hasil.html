@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Hasil Skor Tenis Meja</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f8f9fa; padding: 20px; }
+h2 { text-align: center; }
+table { border-collapse: collapse; width: 100%; max-width: 900px; margin: auto; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+th { background: #007bff; color: white; }
+.winner { font-weight: bold; color: green; }
+</style>
+</head>
+<body>
+
+<h2>Hasil Skor Tenis Meja</h2>
+
+<h3>Pertandingan Berlangsung</h3>
+<table id="currentMatch">
+<thead>
+<tr>
+    <th>Tim 1</th>
+    <th>Tim 2</th>
+    <th>Set 1</th>
+    <th>Set 2</th>
+    <th>Set 3</th>
+    <th>Pemenang Sementara</th>
+</tr>
+</thead>
+<tbody>
+<tr><td colspan="6">Memuat data...</td></tr>
+</tbody>
+</table>
+
+<h3>Riwayat Pertandingan</h3>
+
+<table id="resultTable">
+<thead>
+<tr>
+    <th>Tim 1</th>
+    <th>Tim 2</th>
+    <th>Set 1</th>
+    <th>Set 2</th>
+    <th>Set 3</th>
+    <th>Pemenang</th>
+</tr>
+</thead>
+<tbody>
+<tr><td colspan="6">Memuat data...</td></tr>
+</tbody>
+</table>
+
+<script>
+function loadCurrentMatch() {
+    fetch("get_current_match.php")
+    .then(res => res.json())
+    .then(row => {
+        let tbodyCurrent = document.querySelector("#currentMatch tbody");
+        tbodyCurrent.innerHTML = "";
+
+        if (!row || row.error) {
+            tbodyCurrent.innerHTML = "<tr><td colspan='6'>Belum ada data</td></tr>";
+            return;
+        }
+
+        tbodyCurrent.innerHTML = `
+            <tr>
+                <td>${row.team1}</td>
+                <td>${row.team2}</td>
+                <td width="50px">${row.set1_t1} - ${row.set1_t2}</td>
+                <td width="50px">${row.set2_t1} - ${row.set2_t2}</td>
+                <td width="50px">${row.set3_t1} - ${row.set3_t2}</td>
+                <td class="winner">${row.winner}</td>
+            </tr>
+        `;
+    })
+    .catch(err => console.error(err));
+}
+
+function loadHistory() {
+    fetch("get_match_history.php")
+    .then(res => res.json())
+    .then(data => {
+        let tbodyHistory = document.querySelector("#resultTable tbody");
+        tbodyHistory.innerHTML = "";
+
+        if (!Array.isArray(data) || data.length === 0) {
+            tbodyHistory.innerHTML = "<tr><td colspan='6'>Belum ada data</td></tr>";
+            return;
+        }
+
+        data.forEach(row => {
+            tbodyHistory.innerHTML += `
+                <tr>
+                    <td>${row.team1}</td>
+                    <td>${row.team2}</td>
+                    <td width="50px">${row.set1_t1} - ${row.set1_t2}</td>
+                    <td width="50px">${row.set2_t1} - ${row.set2_t2}</td>
+                    <td width="50px">${row.set3_t1} - ${row.set3_t2}</td>
+                    <td class="winner">${row.winner}</td>
+                </tr>
+            `;
+        });
+    })
+    .catch(err => console.error(err));
+}
+
+// Load pertama kali
+loadCurrentMatch();
+loadHistory();
+
+// Refresh otomatis setiap 3 detik
+setInterval(() => {
+    loadCurrentMatch();
+    loadHistory();
+}, 3000);
+</script>
+
+
+
+</body>
+</html>

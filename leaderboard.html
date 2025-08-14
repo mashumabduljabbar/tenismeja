@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scoreboard Live</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f0f0;
+        padding: 20px;
+        text-align: center;
+    }
+    h1 {
+        margin-bottom: 20px;
+    }
+    table {
+        width: 60%;
+        margin: auto;
+        border-collapse: collapse;
+        background: white;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+        border: 1px solid #ddd;
+        padding: 10px;
+    }
+    th {
+        background-color: #007bff;
+        color: white;
+    }
+    tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+</style>
+</head>
+<body>
+
+<h1>📊 Live Scoreboard</h1>
+<table id="scoreTable">
+    <thead>
+        <tr>
+            <th>Nama Pemain</th>
+            <th>Skor</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td colspan="2">Memuat data...</td></tr>
+    </tbody>
+</table>
+
+<script>
+// Fungsi untuk ambil data dari server
+function loadScores() {
+    fetch("get_skor.php") // Ganti dengan API atau file JSON kamu
+        .then(response => response.json())
+        .then(data => {
+            let tbody = document.querySelector("#scoreTable tbody");
+            tbody.innerHTML = "";
+            data.forEach(row => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${row.nama}</td>
+                        <td>${row.skor}</td>
+                    </tr>
+                `;
+            });
+        })
+        .catch(err => {
+            console.error("Gagal memuat data", err);
+        });
+}
+
+// Panggil pertama kali
+loadScores();
+
+// Refresh otomatis setiap 5 detik
+setInterval(loadScores, 5000);
+</script>
+
+</body>
+</html>

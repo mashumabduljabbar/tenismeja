@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daftar Pemain</title>
+<style>
+    body { font-family: Arial, sans-serif; background: #f8f9fa; padding: 20px; }
+    h2 { text-align: center; }
+    table { border-collapse: collapse; width: 100%; max-width: 1000px; margin: auto; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #007bff; color: white; }
+    tr:nth-child(even) { background-color: #f2f2f2; }
+    #search { display: block; margin: 10px auto; padding: 8px; width: 60%; border: 1px solid #ccc; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<h2>Daftar Pemain</h2>
+<input type="text" id="search" placeholder="Cari nama tim atau peserta..." onkeyup="filterTable()">
+
+<table id="playerTable">
+<thead>
+<tr>
+    <th>Nama Tim</th>
+    <th>Nama Peserta</th>
+    <th>Group</th>
+    <th>Urut</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Sudin PPAPP Jakbar - Ganda Putra 1</td><td>1. Alfin Rezaldi<br>2. Reza Agustian</td><td>A</td><td>1</td></tr>
+<tr><td>PJLP - Ganda Putra 1</td><td>1. Mayor<br>2. Agus</td><td>A</td><td>2</td></tr>
+<tr><td>Bidang PPKB - Ganda Putra 1</td><td>1. Ichwan F<br>2. Agung A</td><td>A</td><td>3</td></tr>
+<tr><td>Sudin PPAPP Jakbar - Ganda Putra 2</td><td>1. Zainul cholis<br>2. Yachya Fauzi</td><td>A</td><td>4</td></tr>
+<tr><td>Sudin PPAPP Jaktim - Ganda Putra</td><td>1. Rachmat Hidayat<br>2. Marzuki</td><td>A</td><td>5</td></tr>
+<tr><td>Sudin PPAPP Jakpus - Ganda Putra 1</td><td>1. Jaka Munajat<br>2. Ragil Agung Nugroho</td><td>A</td><td>6</td></tr>
+<tr><td>PJLP - Ganda Putra 2</td><td>1. Nanang<br>2. Yahya</td><td>A</td><td>7</td></tr>
+<tr><td>UPT Pusdatin - Ganda Putra 1</td><td>1. Zulfitri<br>2. Astandi</td><td>A</td><td>8</td></tr>
+<tr><td>Bidang PP - Ganda Putra</td><td>1. Aris Pujianto<br>2. Fadli Wong</td><td>A</td><td>9</td></tr>
+<tr><td>UPT Pusat PPA - Ganda Putra</td><td>1. Ismail<br>2. Sardo Hasugian</td><td>A</td><td>10</td></tr>
+<tr><td>Sudin PPAPP Jaksel - Ganda Putra</td><td>1. Ahmad Khoir<br>2. Hendy Setiawan</td><td>B</td><td>1</td></tr>
+<tr><td>Sudin PPAPP Jakut - Ganda Putra 2</td><td>1. Susyanto<br>2. Sabarudin</td><td>B</td><td>2</td></tr>
+<tr><td>Sudin PPAPP Jakut - Ganda Putra 1</td><td>1. Paruhum Siregar<br>2. Suryatno</td><td>B</td><td>3</td></tr>
+<tr><td>Sekretariat - Ganda Putra 2</td><td>1. Sri Nugroho Tri Adiatma<br>2. Faizal Zailani</td><td>B</td><td>4</td></tr>
+<tr><td>UPT Pusdatin - Ganda Putra 2</td><td>1. Kaliya<br>2. Ruli</td><td>B</td><td>5</td></tr>
+<tr><td>Bidang PA - Ganda Putra</td><td>1. Munajat<br>2. Ferdy</td><td>B</td><td>6</td></tr>
+<tr><td>Bidang PMKK - Ganda Putra</td><td>1. Sjaiful Bahri<br>2. Eko Nur Ramadhantyo</td><td>B</td><td>7</td></tr>
+<tr><td>Bidang PPKB - Ganda Putra 2</td><td>1. Ridho<br>2. Astu</td><td>B</td><td>8</td></tr>
+<tr><td>Sudin PPAPP Jakpus - Ganda Putra 2</td><td>1. Novel Riezky<br>2. Dwi Arie S</td><td>B</td><td>9</td></tr>
+<tr><td>Sekretariat - Ganda Putra 1</td><td>1. Andhika Akbar<br>2. Azmy Satyafalaah</td><td>B</td><td>10</td></tr>
+<tr><td>Sudin PPAPP Jaksel - Single Putri</td><td>Loly</td><td>-</td><td>1</td></tr>
+<tr><td>Bidang PMKK - Single Putri</td><td>Joanne Gratia</td><td>-</td><td>2</td></tr>
+<tr><td>Bidang PP - Single Putri 1</td><td>Evi Lisa</td><td>-</td><td>3</td></tr>
+<tr><td>Sudin PPAPP Jakpus - Single Putri</td><td>Erna Dewi Rahmawati</td><td>-</td><td>4</td></tr>
+<tr><td>Sudin PPAPP Kep Seribu - Single Putri</td><td>Linda</td><td>-</td><td>5</td></tr>
+<tr><td>Bidang PPKB - Single Putri 1</td><td>Riska</td><td>-</td><td>6</td></tr>
+<tr><td>Bidang PPKB - Single Putri 2</td><td>Leny Yunengsih</td><td>-</td><td>7</td></tr>
+</tbody>
+</table>
+
+<script>
+function filterTable() {
+    let input = document.getElementById("search");
+    let filter = input.value.toLowerCase();
+    let table = document.getElementById("playerTable");
+    let tr = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < tr.length; i++) {
+        let tdText = tr[i].innerText.toLowerCase();
+        tr[i].style.display = tdText.indexOf(filter) > -1 ? "" : "none";
+    }
+}
+</script>
+
+</body>
+</html>

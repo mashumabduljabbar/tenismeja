@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Skor Tenis Meja - Auto Save</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f8f9fa; padding: 20px; }
+table { border-collapse: collapse; width: 100%; max-width: 900px; margin: auto; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+th { background: #007bff; color: white; }
+.score-box { display: flex; align-items: center; justify-content: center; }
+.score-box button { background: #007bff; color: white; border: none; padding: 3px 8px; cursor: pointer; }
+.score-box button:hover { background: #0056b3; }
+input[type=text] { border: none; text-align: center; font-weight: bold; width: 100%; }
+.btn-primary { background: #28a745; color: white; border: none; padding: 8px 15px; cursor: pointer; }
+.btn-primary:hover { background: #218838; }
+.winner { font-weight: bold; color: green; }
+</style>
+</head>
+<body>
+
+<h2 style="text-align:center">Skor Tenis Meja</h2>
+
+<table id="scoreTable">
+<thead>
+<tr>
+    <th>Tim</th><th>Set 1</th><th>Win</th><th>Set 2</th><th>Win</th><th>Set 3</th><th>Win</th><th>Total</th><th>Pemenang</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td width="300px"><input type="text" id="team1" placeholder="Nama Tim 1"></td>
+  <td class="score-box"><button onclick="changeScore('set1_t1',1)">+</button><input type="text" id="set1_t1" value="0" readonly><button onclick="changeScore('set1_t1',-1)">-</button></td>
+  <td id="win1_set1">0</td>
+  <td class="score-box"><button onclick="changeScore('set2_t1',1)">+</button><input type="text" id="set2_t1" value="0" readonly><button onclick="changeScore('set2_t1',-1)">-</button></td>
+  <td id="win1_set2">0</td>
+  <td class="score-box"><button onclick="changeScore('set3_t1',1)">+</button><input type="text" id="set3_t1" value="0" readonly><button onclick="changeScore('set3_t1',-1)">-</button></td>
+  <td id="win1_set3">0</td>
+  <td id="total_t1">0</td>
+  <td width="100px" rowspan="2" id="matchWinner" class="winner"></td>
+</tr>
+<tr>
+  <td><input type="text" id="team2" placeholder="Nama Tim 2"></td>
+  <td class="score-box"><button onclick="changeScore('set1_t2',1)">+</button><input type="text" id="set1_t2" value="0" readonly><button onclick="changeScore('set1_t2',-1)">-</button></td>
+  <td id="win2_set1">0</td>
+  <td class="score-box"><button onclick="changeScore('set2_t2',1)">+</button><input type="text" id="set2_t2" value="0" readonly><button onclick="changeScore('set2_t2',-1)">-</button></td>
+  <td id="win2_set2">0</td>
+  <td class="score-box"><button onclick="changeScore('set3_t2',1)">+</button><input type="text" id="set3_t2" value="0" readonly><button onclick="changeScore('set3_t2',-1)">-</button></td>
+  <td id="win2_set3">0</td>
+  <td id="total_t2">0</td>
+</tr>
+</tbody>
+</table>
+<br>
+<div style="text-align:center;">
+  <button class="btn-primary" onclick="createMatch()">Simpan Nama Tim</button>
+</div>
+
+<script>
+let matchId = null;
+
+function changeScore(id, delta) {
+    if (!matchId) { alert("Klik 'Simpan Nama Tim' dulu!"); return; }
+    let input = document.getElementById(id);
+    let val = parseInt(input.value) + delta;
+    if (val < 0) val = 0;
+    input.value = val;
+    updateWins();
+}
+
+function updateWins() {
+    let total1 = 0, total2 = 0;
+    for (let s = 1; s <= 3; s++) {
+        let s1 = parseInt(document.getElementById(`set${s}_t1`).value);
+        let s2 = parseInt(document.getElementById(`set${s}_t2`).value);
+        document.getElementById(`win1_set${s}`).textContent = s1 > s2 ? '1' : '0';
+        document.getElementById(`win2_set${s}`).textContent = s2 > s1 ? '1' : '0';
+        if (s1 > s2) total1++;
+        else if (s2 > s1) total2++;
+    }
+    document.getElementById("total_t1").textContent = total1;
+    document.getElementById("total_t2").textContent = total2;
+
+    let t1 = document.getElementById("team1").value || "Tim 1";
+    let t2 = document.getElementById("team2").value || "Tim 2";
+    let winner = total1 > total2 ? t1 : total2 > total1 ? t2 : "Seri";
+    document.getElementById("matchWinner").textContent = winner;
+
+    updateMatch();
+}
+
+function createMatch() {
+    let team1 = document.getElementById("team1").value.trim();
+    let team2 = document.getElementById("team2").value.trim();
+
+    if (team1 === "" || team2 === "") {
+        alert("Nama kedua tim harus diisi!");
+        return; // hentikan proses simpan
+    }
+
+    let data = { team1, team2 };
+
+    fetch("create_match.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(res => {
+        if (res.success) {
+            matchId = res.match_id;
+            alert("Pertandingan dibuat! Sekarang bisa update skor.");
+        } else {
+            alert("Gagal membuat pertandingan!");
+        }
+    });
+}
+
+function updateMatch() {
+    let data = {
+        id: matchId,
+        set1_t1: document.getElementById("set1_t1").value,
+        set1_t2: document.getElementById("set1_t2").value,
+        set2_t1: document.getElementById("set2_t1").value,
+        set2_t2: document.getElementById("set2_t2").value,
+        set3_t1: document.getElementById("set3_t1").value,
+        set3_t2: document.getElementById("set3_t2").value,
+        winner: document.getElementById("matchWinner").textContent
+    };
+    fetch("update_match.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    })
+    .then(res => res.text())
+    .then(console.log);
+}
+</script>
+
+</body>
+</html>
